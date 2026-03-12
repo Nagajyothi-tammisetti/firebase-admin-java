@@ -77,3 +77,9 @@ Firebase Admin Java SDK is licensed under the
 Your use of Firebase is governed by the
 [Terms of Service for Firebase Services](https://firebase.google.com/terms/).
 
+
+## Local Build
+Run the following command to build the project locally:
+
+mvn clean install
+
