@@ -424,7 +424,28 @@ public class UserRecord implements UserInfo {
     }
 
     Map<String, Object> getProperties() {
-      return ImmutableMap.copyOf(properties);
+  return ImmutableMap.copyOf(properties);
+}
+
+  // ADD THIS CODE HERE
+
+@Override
+public boolean equals(Object obj) {
+  if (this == obj) {
+    return true;
+  }
+  if (obj == null || getClass() != obj.getClass()) {
+    return false;
+  }
+
+  CreateRequest other = (CreateRequest) obj;
+  return properties.equals(other.properties);
+}
+
+@Override
+public int hashCode() {
+  return properties.hashCode();
+}
     }
   }
 
