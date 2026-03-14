@@ -196,8 +196,7 @@ public class UserRecordTest {
     return new ExportedUserRecord(user, JSON_FACTORY);
   }
 
-
-  @Test
+    @Test
   public void testInvalidVaidSince() {
     UpdateRequest update = new UpdateRequest("test");
     try {
@@ -207,4 +206,24 @@ public class UserRecordTest {
       // expected
     }
   }
+
+  @Test
+  public void testCreateRequestEqualsAndHashCode() {
+    UserRecord.CreateRequest req1 = new UserRecord.CreateRequest()
+        .setUid("user1")
+        .setEmail("user@test.com");
+
+    UserRecord.CreateRequest req2 = new UserRecord.CreateRequest()
+        .setUid("user1")
+        .setEmail("user@test.com");
+
+    UserRecord.CreateRequest req3 = new UserRecord.CreateRequest()
+        .setUid("user2")
+        .setEmail("other@test.com");
+
+    assertEquals(req1, req2);
+    assertEquals(req1.hashCode(), req2.hashCode());
+    assertFalse(req1.equals(req3));
+  }
 }
+
