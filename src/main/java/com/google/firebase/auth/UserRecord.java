@@ -427,8 +427,6 @@ public class UserRecord implements UserInfo {
   return ImmutableMap.copyOf(properties);
 }
 
-  // ADD THIS CODE HERE
-
 @Override
 public boolean equals(Object obj) {
   if (this == obj) {
