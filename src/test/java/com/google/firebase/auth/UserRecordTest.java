@@ -207,4 +207,25 @@ public class UserRecordTest {
       // expected
     }
   }
+@Test
+public void testCreateRequestEqualsAndHashCode() {
+  UserRecord.CreateRequest req1 = new UserRecord.CreateRequest()
+      .setUid("user1")
+      .setEmail("user@test.com");
+
+  UserRecord.CreateRequest req2 = new UserRecord.CreateRequest()
+      .setUid("user1")
+      .setEmail("user@test.com");
+
+  UserRecord.CreateRequest req3 = new UserRecord.CreateRequest()
+      .setUid("user2")
+      .setEmail("other@test.com");
+
+  // equal objects
+  assertEquals(req1, req2);
+  assertEquals(req1.hashCode(), req2.hashCode());
+
+  // different objects
+  assertFalse(req1.equals(req3));
+}
 }
